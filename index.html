@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MÍA SAM | Casacas, Uniformes y Bordados</title>
+  <style>
+    :root {
+      --gold: #c99a2e;
+      --gold-dark: #9f7518;
+      --navy: #0f2544;
+      --blue: #0b69b8;
+      --red: #b51c1c;
+      --grad-start: #f9d448;
+      --grad-end: #f26c1d;
+      --bg: #f6f7f9;
+      --text: #1b222c;
+      --muted: #5c6675;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    /* Encabezado */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #fff;
+      border-bottom: 1px solid #e5e8ee;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--gold-dark); }
+    .brand svg { width: 34px; height: 34px; }
+    nav a {
+      margin-left: 14px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .menu-btn {
+      display: none;
+      background: var(--navy);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 700;
+    }
+
+    /* Franjas diagonales */
+    .stripes {
+      background:
+        linear-gradient(125deg, transparent 58%, var(--blue) 58% 66%, transparent 66% 70%, var(--red) 70% 79%, transparent 79%),
+        #e6e9ef;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 20px;
+      text-align: center;
+    }
+    .hero-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.92);
+      border-radius: 18px;
+      padding: 28px 20px;
+      box-shadow: 0 10px 30px rgba(15,37,68,0.08);
+    }
+    .hero h1 { font-size: clamp(1.8rem, 5vw, 2.7rem); color: var(--navy); margin-bottom: 8px; }
+    .hero p { color: var(--muted); margin-bottom: 18px; }
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--gold-dark); }
+
+    /* Banner degradado */
+    .banner-grad {
+      background: linear-gradient(180deg, var(--grad-start), var(--grad-end));
+      color: #fff;
+      padding: 38px 20px;
+      text-align: center;
+    }
+    .banner-grad h2 { font-size: 1.6rem; margin-bottom: 6px; }
+    .pillars {
+      max-width: 960px;
+      margin: 24px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .pillar {
+      background: rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 18px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Catálogo */
+    section.wrap { max-width: 1060px; margin: 0 auto; padding: 36px 18px; }
+    .sec-title { font-size: 1.55rem; color: var(--navy); margin-bottom: 12px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #cfd6e0;
+      background: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .upload-box {
+      background: #fff;
+      border: 2px dashed var(--gold);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .card canvas, .card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      background: #eef1f5;
+    }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-actions { display: flex; gap: 8px; margin-top: auto; }
+    .btn-sm {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--navy);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-sm.primary { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+    /* Formulario */
+    .form-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #cfd6e0;
+      font-size: 1rem;
+    }
+    textarea { min-height: 100px; margin-top: 12px; }
+
+    footer {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      padding: 24px 16px;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 680px) {
+      nav { display: none; }
+      nav.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 12px;
+        background: #fff;
+        padding: 12px 18px;
+        border-radius: 12px;
+        box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+      }
+      nav.open a { margin: 8px 0; }
+      .menu-btn { display: inline-block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path fill="#c99a2e" d="M32 4 60 32 32 60 4 32z"/>
+        <path fill="#fff" d="M20 26h6l6 10 6-10h6v16h-5V34l-5 8-5-8v8h-5z"/>
+      </svg>
+      <span>MÍA SAM</span>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button">Menú</button>
+    <nav id="navMenu">
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section id="inicio" class="hero stripes">
+    <div class="hero-card">
+      <h1>Bienvenidos a MÍA SAM</h1>
+      <p>Casacas térmicas, corporativas, chalecos reflectivos y bordados computarizados. "La calidad nunca pasa de moda".</p>
+      <a class="btn" href="#contacto">Cotizar por WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="banner-grad">
+    <h2>Expertos en Calidad y Estilo en cada prenda</h2>
+    <p>Fabricación directa en Huancayo para empresas, instituciones y equipos.</p>
+    <div class="pillars">
+      <div class="pillar"><strong>Casacas de Invierno</strong><p>Abrigo térmico para zonas frías.</p></div>
+      <div class="pillar"><strong>Casacas Corporativas</strong><p>Bordado con tu logo institucional.</p></div>
+      <div class="pillar"><strong>Ropa Deportiva y Chalecos</strong><p>Conjuntos y seguridad reflectiva.</p></div>
+    </div>
+  </section>
+
+  <section id="catalogo" class="wrap">
+    <h2 class="sec-title">Nuestros productos</h2>
+    <div class="filters" id="filters">
+      <button class="chip active" data-cat="todos" type="button">Todos</button>
+      <button class="chip" data-cat="invierno" type="button">Casacas de Invierno</button>
+      <button class="chip" data-cat="corporativas" type="button">Corporativas</button>
+      <button class="chip" data-cat="chalecos" type="button">Chalecos y Seguridad</button>
+    </div>
+
+    <div class="upload-box">
+      <div>
+        <strong>Cargar fotos desde tu celular</strong>
+        <p style="font-size:0.9rem;color:var(--muted);">Sube tus PNG/JPG (como 48529.png, 62842.png, 48524.png, 48520.png o 48514.png) para recortarlas en el catálogo.</p>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" multiple style="max-width:280px;" />
+    </div>
+
+    <div class="grid" id="catalogGrid"></div>
+  </section>
+
+  <section id="contacto" class="wrap">
+    <h2 class="sec-title">Contáctanos</h2>
+    <form class="form-box" id="quoteForm">
+      <div class="form-grid">
+        <input type="text" id="nombre" placeholder="Nombre y apellido*" required />
+        <input type="tel" id="telefono" placeholder="Teléfono / WhatsApp*" required />
+        <select id="prenda">
+          <option value="Casaca Térmica / Invierno">Casaca Térmica / Invierno</option>
+          <option value="Casaca Corporativa Bordada">Casaca Corporativa Bordada</option>
+          <option value="Chaleco Reflectivo / Seguridad">Chaleco Reflectivo / Seguridad</option>
+          <option value="Ropa Deportiva">Ropa Deportiva</option>
+        </select>
+      </div>
+      <textarea id="mensaje" placeholder="Cantidad aproximada, tallas, colores o detalle de bordado..."></textarea>
+      <div style="margin-top:14px;">
+        <button class="btn" type="submit">Enviar cotización a WhatsApp</button>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <p><strong>MÍA SAM</strong> · Huancayo, Junín, Perú · Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // Cambia este número por tu WhatsApp real con código de país (ej. 51987654321)
+    const WHATSAPP_NUMBER = "51999999999";
+
+    const items = [
+      { id: 1, title: "Casaca Térmica Corporativa", cat: "corporativas", file: "48529.png", crop: { x: 0, y: 0, w: 0.25, h: 0.33 } },
+      { id: 2, title: "Casaca Acolchada Bordada", cat: "invierno", file: "48529.png", crop: { x: 0.5, y: 0, w: 0.25, h: 0.33 } },
+      { id: 3, title: "Chaleco Reflectivo MÍA SAM", cat: "chalecos", file: "62842.png", crop: { x: 0, y: 0, w: 0.5, h: 0.55 } },
+      { id: 4, title: "Casaca Azul MÍA SAM", cat: "corporativas", file: "62842.png", crop: { x: 0.5, y: 0, w: 0.5, h: 0.55 } },
+      { id: 5, title: "Línea Ejecutiva 4 Modelos", cat: "invierno", file: "48524.png", crop: { x: 0, y: 0, w: 1, h: 1 } },
+      { id: 6, title: "Casaca y Chaleco Bordado", cat: "chalecos", file: "48520.png", crop: { x: 0, y: 0, w: 1, h: 1 } },
+      { id: 7, title: "Casaca Bomber Urbana", cat: "corporativas", file: "48514.png", crop: { x: 0, y: 0, w: 1, h: 1 } }
+    ];
+
+    const uploadedImages = {};
+    const grid = document.getElementById("catalogGrid");
+    let currentCat = "todos";
+
+    function drawCropped(canvas, item) {
+      const ctx = canvas.getContext("2d");
+      const img = new Image();
+      img.onload = () => {
+        const sx = img.width * item.crop.x;
+        const sy = img.height * item.crop.y;
+        const sw = img.width * item.crop.w;
+        const sh = img.height * item.crop.h;
+        canvas.width = 400;
+        canvas.height = 500;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+      };
+      img.onerror = () => {
+        canvas.width = 400;
+        canvas.height = 500;
+        ctx.fillStyle = "#e8ecf2";
+        ctx.fillRect(0, 0, 400, 500);
+        ctx.fillStyle = "#0f2544";
+        ctx.font = "bold 18px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Sube " + item.file, 200, 240);
+        ctx.font = "14px sans-serif";
+        ctx.fillText("arriba para ver el recorte", 200, 268);
+      };
+      img.src = uploadedImages[item.file] || item.file;
+    }
+
+    function renderCatalog() {
+      grid.innerHTML = "";
+      items
+        .filter(i => currentCat === "todos" || i.cat === currentCat)
+        .forEach(item => {
+          const card = document.createElement("article");
+          card.className = "card";
+          const canvas = document.createElement("canvas");
+          drawCropped(canvas, item);
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+          body.innerHTML = `
+            <h3>${item.title}</h3>
+            <p style="font-size:0.88rem;color:var(--muted);">Archivo base: ${item.file}</p>
+            <div class="card-actions">
+              <button class="btn-sm" type="button" data-view="alt">Vista</button>
+              <button class="btn-sm primary" type="button" data-cot="${item.title}">Cotizar</button>
+            </div>
+          `;
+
+          body.querySelector('[data-view="alt"]').addEventListener("click", () => {
+            item.crop.x = item.crop.x === 0 && item.crop.w < 1 ? 0.25 : 0;
+            drawCropped(canvas, item);
+          });
+
+          body.querySelector('[data-cot]').addEventListener("click", () => {
+            document.getElementById("mensaje").value = `Hola MÍA SAM, quiero cotizar: ${item.title}`;
+            document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
+          });
+
+          card.append(canvas, body);
+          grid.appendChild(card);
+        });
+    }
+
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      Array.from(e.target.files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          uploadedImages[file.name] = ev.target.result;
+          items.forEach(it => {
+            if (!uploadedImages[it.file]) uploadedImages[it.file] = ev.target.result;
+          });
+          renderCatalog();
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      if (!e.target.matches(".chip")) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      e.target.classList.add("active");
+      currentCat = e.target.dataset.cat;
+      renderCatalog();
+    });
+
+    document.getElementById("quoteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value.trim();
+      const telefono = document.getElementById("telefono").value.trim();
+      const prenda = document.getElementById("prenda").value;
+      const mensaje = document.getElementById("mensaje").value.trim();
+      const text = encodeURIComponent(
+        `Hola MÍA SAM, soy ${nombre} (${telefono}). Interés: ${prenda}. ${mensaje}`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+    });
+
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      document.getElementById("navMenu").classList.toggle("open");
+    });
+
+    renderCatalog();
+  </script>
+</body>
+</html>
